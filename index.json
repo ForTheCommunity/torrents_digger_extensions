@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Nyaa",
+    "key": "nyaa",
+    "version": "1.0.0",
+    "description": "Search anime, audio, software, and more on Nyaa.si",
+    "author": "Torrents Digger",
+    "url": "./extensions/nyaa.js",
+    "isNsfw": false
+  },
+  {
+    "name": "Nyaa Sukebei",
+    "key": "sukebei_nyaa",
+    "version": "1.0.0",
+    "description": "Search Sukebei Nyaa (NSFW)",
+    "author": "Torrents Digger",
+    "url": "./extensions/sukebei_nyaa.js",
+    "isNsfw": true
+  },
+  {
+    "name": "Torrents Csv",
+    "key": "torrents_csv",
+    "version": "1.0.0",
+    "description": "Search torrents via the Torrents-CSV JSON API",
+    "author": "Torrents Digger",
+    "url": "./extensions/torrents_csv.js",
+    "isNsfw": false
+  },
+  {
+    "name": "Uindex",
+    "key": "uindex",
+    "version": "1.0.0",
+    "description": "Search torrents on Uindex.org",
+    "author": "Torrents Digger",
+    "url": "./extensions/uindex.js",
+    "isNsfw": false
+  },
+  {
+    "name": "Lime Torrents",
+    "key": "lime_torrents",
+    "version": "1.0.0",
+    "description": "Search torrents on LimeTorrents.lol",
+    "author": "Torrents Digger",
+    "url": "./extensions/lime_torrents.js",
+    "isNsfw": false
+  },
+  {
+    "name": "Solid Torrents",
+    "key": "solid_torrents",
+    "version": "1.0.0",
+    "description": "Search torrents on SolidTorrents.to",
+    "author": "Torrents Digger",
+    "url": "./extensions/solid_torrents.js",
+    "isNsfw": false
+  },
+  {
+    "name": "Knaben Database",
+    "key": "knaben_database",
+    "version": "1.0.0",
+    "description": "Search Knaben Database (API v2 JSON, RSS, or HTML)",
+    "author": "Torrents Digger",
+    "url": "./extensions/knaben_database.js",
+    "isNsfw": false
+  },
+  {
+    "name": "The Pirate Bay",
+    "key": "the_pirate_bay",
+    "version": "1.0.0",
+    "description": "Search The Pirate Bay via active proxy mirrors",
+    "author": "Torrents Digger",
+    "url": "./extensions/the_pirate_bay.js",
+    "isNsfw": false
+  },
+  {
+    "name": "1337x",
+    "key": "1337x",
+    "version": "1.0.0",
+    "description": "Search torrents on 1337x.to",
+    "author": "Torrents Digger",
+    "url": "./extensions/1337x.js",
+    "isNsfw": false
+  },
+  {
+    "name": "YTS",
+    "key": "yts",
+    "version": "1.0.0",
+    "description": "Search movies on YTS.gg",
+    "author": "Torrents Digger",
+    "url": "./extensions/yts.js",
+    "isNsfw": false
+  },
+  {
+    "name": "SubsPlease",
+    "key": "subsplease",
+    "version": "1.0.0",
+    "description": "Search anime releases via SubsPlease JSON API",
+    "author": "Torrents Digger",
+    "url": "./extensions/subsplease.js",
+    "isNsfw": false
+  },
+  {
+    "name": "TheRARBG",
+    "key": "therarbg",
+    "version": "1.0.0",
+    "description": "Search torrents on TheRARBG.com",
+    "author": "Torrents Digger",
+    "url": "./extensions/therarbg.js",
+    "isNsfw": false
+  }
+]
