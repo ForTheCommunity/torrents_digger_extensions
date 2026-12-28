@@ -74,7 +74,7 @@
   {
     "name": "1337x",
     "key": "1337x",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Search torrents on 1337x.to",
     "author": "Torrents Digger",
     "url": "./extensions/1337x.js",
@@ -101,7 +101,7 @@
   {
     "name": "TheRARBG",
     "key": "therarbg",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Search torrents on TheRARBG.com",
     "author": "Torrents Digger",
     "url": "./extensions/therarbg.js",

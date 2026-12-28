@@ -1,7 +1,7 @@
 class LeetxSource extends TorrentSource {
   name = "1337x";
   key = "1337x";
-  version = "1.0.0";
+  version = "1.1.0";
   description = "Search torrents on 1337x.to";
   author = "Torrents Digger";
   isNsfw = false;
@@ -36,24 +36,16 @@ class LeetxSource extends TorrentSource {
     }
 
     const res = await Network.get(url);
-    const { torrents, previousPage, currentPage, nextPage } = this._parseHtml(res.body);
+    return this._parseHtml(res.body);
+  }
 
-    // Populate magnets & infoHashes from detail pages in batches of 10
-    const batchSize = 10;
-    for (let start = 0; start < torrents.length; start += batchSize) {
-      const slice = torrents.slice(start, start + batchSize);
-      await Promise.all(slice.map(async (t) => {
-        if (!t.sourceUrl) return;
-        try {
-          const detailRes = await Network.get(t.sourceUrl);
-          const { magnet, infoHash } = this._parseDetailPage(detailRes.body);
-          if (magnet) t.magnet = magnet;
-          if (infoHash) t.infoHash = infoHash;
-        } catch (_) {}
-      }));
+  async getDetails(torrent) {
+    if ((torrent.magnet && torrent.infoHash) || !torrent.sourceUrl) {
+      return torrent;
     }
-
-    return { torrents, previousPage, currentPage, nextPage };
+    const detailRes = await Network.get(torrent.sourceUrl);
+    const { magnet, infoHash } = this._parseDetailPage(detailRes.body);
+    return { magnet, infoHash };
   }
 
   _parseHtml(html) {
@@ -72,7 +64,6 @@ class LeetxSource extends TorrentSource {
         const name = anchor.text.trim();
         const href = anchor.attr("href") || "";
         const sourceUrl = href ? `https://1337x.to${href}` : null;
-        let infoHash = href.startsWith("/torrent/") ? href.substring("/torrent/".length).split("/")[0] : "";
 
         const seeders = row.querySelector("td.coll-2")?.text.trim() || "0";
         const leechers = row.querySelector("td.coll-3")?.text.trim() || "0";
@@ -81,7 +72,7 @@ class LeetxSource extends TorrentSource {
         const size = sizeEl ? (sizeEl.ownText || sizeEl.text.trim() || "N/A") : "N/A";
 
         torrents.push({
-          infoHash: infoHash,
+          infoHash: "",
           name: name,
           magnet: "",
           size: size,

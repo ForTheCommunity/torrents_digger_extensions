@@ -1,7 +1,7 @@
 class TheRarBgSource extends TorrentSource {
   name = "TheRARBG";
   key = "therarbg";
-  version = "1.0.0";
+  version = "1.1.0";
   description = "Search torrents on TheRARBG.com";
   author = "Torrents Digger";
   isNsfw = false;
@@ -91,23 +91,27 @@ class TheRarBgSource extends TorrentSource {
     }
 
     const { torrents, previousPage, nextPage } = this._parseHtml(res.body, currentPage);
-
-    const batchSize = 10;
-    for (let start = 0; start < torrents.length; start += batchSize) {
-      const slice = torrents.slice(start, start + batchSize);
-      await Promise.all(slice.map(async (t) => {
-        if (!t.sourceUrl) return;
-        try {
-          const detailRes = await Network.get(t.sourceUrl);
-          const { magnet, infoHash, downloads } = this._parseDetailPageFull(detailRes.body);
-          if (magnet) t.magnet = magnet;
-          if (infoHash) t.infoHash = infoHash;
-          if (downloads && !t.totalDownloads) t.totalDownloads = downloads;
-        } catch (_) {}
-      }));
-    }
-
     return { torrents, previousPage, currentPage, nextPage };
+  }
+
+  async getDetails(torrent) {
+    if ((torrent.magnet && torrent.infoHash) || !torrent.sourceUrl) {
+      return torrent;
+    }
+    const detailRes = await Network.get(torrent.sourceUrl);
+    const body = String(detailRes.body || "");
+    if (
+      body.includes("Please allow cookies for this site to use search") ||
+      body.includes("Please enable JavaScript to use search")
+    ) {
+      throw new Error(`CLOUDFLARE_CHALLENGE:${torrent.sourceUrl}`);
+    }
+    const { magnet, infoHash, downloads } = this._parseDetailPageFull(body);
+    return {
+      magnet,
+      infoHash,
+      totalDownloads: downloads || torrent.totalDownloads || ""
+    };
   }
 
   _parseHtml(html, currentPage) {
